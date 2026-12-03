@@ -1,0 +1,422 @@
+/* Breakpoints: base < 600px · 600px tablet · 900px laptop · 1200px escritorio */
+
+/* Uso de IA: (EDITÁ ESTO con lo que realmente preguntaste. Ejemplo:)
+   Le pedí a Claude que adaptara mi HTML de la P3 y mi CSS de la P4/P5 a los
+   requisitos de la Práctica 6 (Flexbox, sticky, absolute y 3 breakpoints).
+   Después le pregunté cómo funciona flex-basis con gap para que no haya
+   scroll horizontal y por qué uso ::before con position: absolute. */
+
+
+/* ==========================================================
+   1. RESET Y PALETA
+   ========================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primario: #9b2226;
+    --color-acento: #2d6a4f;
+    --color-fondo: #fdf6e3;
+    --color-texto: #2b2b2b;
+    --color-superficie: #ffffff;
+    --color-borde: #e0d6b8;
+    --color-dorado: #f4d58d;
+    --sombra: rgba(0, 0, 0, 0.15);
+
+    --espacio: 1rem;
+    --gap: 1rem;
+    --radio: 8px;
+    --ancho-max: 1100px;
+}
+
+
+/* ==========================================================
+   2. BASE (celular, < 600px)
+   ========================================================== */
+html {
+    scroll-behavior: smooth;
+    /* El header es sticky: deja espacio para que no tape el título al ir a un ancla */
+    scroll-padding-top: 8rem;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--color-primario);
+    margin-bottom: var(--espacio);
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--color-borde);
+}
+
+h3 {
+    font-size: 1.25rem;
+    color: var(--color-acento);
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: var(--espacio);
+}
+
+a {
+    color: var(--color-acento);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-primario);
+    text-decoration: underline;
+}
+
+/* ---------- Header: flex + sticky ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+    padding-inline: max(var(--espacio), calc((100% - var(--ancho-max)) / 2 + var(--espacio)));
+    background-color: var(--color-primario);
+    color: var(--color-superficie);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--color-superficie);
+}
+
+/* En celular el eslogan se oculta para que el header fijo no ocupe media pantalla */
+header p {
+    display: none;
+    margin-bottom: 0;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.95rem;
+    color: var(--color-superficie);
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+/* ---------- Main: contenedor flex con wrap ---------- */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--gap) * 1.5) var(--gap);
+    width: 100%;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 1.5rem var(--espacio);
+}
+
+/* En celular, cada bloque ocupa todo el ancho */
+main > * {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 0;
+}
+
+#inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: var(--color-superficie);
+    border-left: 6px solid var(--color-acento);
+    border-radius: var(--radio);
+    text-align: center;
+}
+
+#inicio p:last-child {
+    margin-bottom: 0;
+}
+
+.imagen-principal {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    border: 4px solid var(--color-superficie);
+    border-radius: var(--radio);
+}
+
+/* ---------- Menú: tarjetas en flex-wrap ---------- */
+#menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--gap) * 1.25) var(--gap);
+}
+
+#menu h2 {
+    flex: 1 1 100%;
+    margin-bottom: 0;
+}
+
+.card {
+    position: relative;               /* referencia para la etiqueta absoluta */
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.card:hover {
+    border-color: var(--color-acento);
+    box-shadow: 0 2px 8px var(--sombra);
+}
+
+.card p {
+    margin-bottom: 0.5rem;
+}
+
+.card .precio {
+    margin-top: auto;                 /* el precio queda siempre abajo */
+    margin-bottom: 0;
+    padding-top: 0.5rem;
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+/* Etiqueta "Nuevo" / "Favorito": position absolute dentro de .card (relative) */
+.card--nuevo::before,
+.card--favorito::before {
+    position: absolute;
+    top: -0.7rem;
+    right: 1rem;
+    padding: 0.1rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 999px;
+}
+
+.card--nuevo::before {
+    content: "Nuevo";
+    background-color: var(--color-acento);
+    color: var(--color-superficie);
+}
+
+.card--favorito::before {
+    content: "Favorito";
+    background-color: var(--color-dorado);
+    color: var(--color-texto);
+}
+
+/* ---------- Nosotros y especial del día ---------- */
+.destacado {
+    padding: 1rem 1.5rem;
+    background-color: var(--color-dorado);
+    border: 2px dashed var(--color-primario);
+    border-radius: var(--radio);
+}
+
+.destacado h2 {
+    border-bottom: none;
+}
+
+.destacado p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Footer: flex ---------- */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 1.5rem;
+    padding-inline: max(var(--espacio), calc((100% - var(--ancho-max)) / 2 + var(--espacio)));
+    background-color: var(--color-acento);
+    border-top: 6px solid var(--color-primario);
+    color: var(--color-superficie);
+    text-align: center;
+}
+
+footer h2 {
+    margin-bottom: 0;
+    border-bottom: none;
+    color: var(--color-superficie);
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+footer a {
+    color: var(--color-dorado);
+    word-break: break-word;
+}
+
+footer a:hover {
+    color: var(--color-superficie);
+}
+
+
+/* ==========================================================
+   3. 600px · TABLET
+   Menú pasa a 2 columnas, footer en fila con wrap
+   ========================================================== */
+@media (min-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        display: block;
+    }
+
+    .card {
+        flex: 1 1 calc(50% - var(--gap));
+    }
+
+    footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 0.5rem 1.5rem;
+    }
+
+    footer h2,
+    footer p:last-child {
+        flex: 1 1 100%;
+    }
+}
+
+
+/* ==========================================================
+   4. 900px · LAPTOP
+   Header en fila, inicio + imagen lado a lado, menú en 3 columnas,
+   nosotros + especial del día lado a lado
+   ========================================================== */
+@media (min-width: 900px) {
+    html {
+        scroll-padding-top: 6rem;
+    }
+
+    header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+    }
+
+    header h1 {
+        order: 1;
+    }
+
+    nav {
+        order: 2;
+    }
+
+    header p {
+        order: 3;
+        flex: 1 1 100%;
+    }
+
+    nav ul {
+        justify-content: flex-end;
+    }
+
+    #inicio,
+    .imagen-principal {
+        flex: 1 1 45%;
+    }
+
+    #inicio {
+        text-align: left;
+    }
+
+    .card {
+        flex: 1 1 calc(33% - var(--gap));
+    }
+
+    #nosotros {
+        flex: 2 1 60%;
+    }
+
+    .destacado {
+        flex: 1 1 30%;
+    }
+}
+
+
+/* ==========================================================
+   5. 1200px · ESCRITORIO
+   Footer en una sola fila, más aire y imagen más alta
+   ========================================================== */
+@media (min-width: 1200px) {
+    main {
+        gap: 2.5rem var(--gap);
+        padding-block: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+    }
+
+    .imagen-principal {
+        height: 18rem;
+    }
+
+    .card {
+        padding: 1.5rem 2rem;
+    }
+
+    footer {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+    }
+
+    footer h2,
+    footer p:last-child {
+        flex: 0 0 auto;
+    }
+}

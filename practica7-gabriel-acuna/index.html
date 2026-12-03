@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcador de mejenga</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="marcador">
+    <h1 class="titulo">Mejenga del viernes</h1>
+
+    <section class="equipos">
+      <article class="equipo equipo-local">
+        <h2 id="nombreLocal" class="equipo-nombre">Equipo 1</h2>
+        <p id="golesLocal" class="equipo-goles">0</p>
+        <button id="botonLocal" class="boton boton-local" type="button">Gol de Equipo 1</button>
+      </article>
+
+      <article class="equipo equipo-visitante">
+        <h2 id="nombreVisitante" class="equipo-nombre">Equipo 2</h2>
+        <p id="golesVisitante" class="equipo-goles">0</p>
+        <button id="botonVisitante" class="boton boton-visitante" type="button">Gol de Equipo 2</button>
+      </article>
+    </section>
+
+    <p id="mensaje" class="mensaje">Goles totales: 0</p>
+
+    <div class="acciones">
+      <button id="botonNoche" class="boton boton-secundario" type="button">Modo noche</button>
+      <button id="botonReiniciar" class="boton boton-secundario" type="button">Reiniciar marcador</button>
+    </div>
+  </main>
+
+  <script src="js/marcador.js"></script>
+</body>
+</html>

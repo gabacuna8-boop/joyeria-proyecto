@@ -1,0 +1,213 @@
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 2. PALETA Y MEDIDAS (custom properties) */
+:root {
+    --color-primario: #9b2226;
+    --color-acento: #2d6a4f;
+    --color-fondo: #fdf6e3;
+    --color-texto: #2b2b2b;
+    --color-superficie: #ffffff;
+    --color-borde: #c9bd96;
+
+    --espacio: 1rem;
+    --radio: 6px;
+}
+
+
+/* 3. ESTILOS BASE */
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--color-primario);
+}
+
+h2 {
+    font-size: 1.6rem;
+    color: var(--color-primario);
+    margin-bottom: var(--espacio);
+}
+
+p {
+    margin-bottom: var(--espacio);
+}
+
+a {
+    color: var(--color-acento);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-primario);
+    text-decoration: underline;
+}
+
+
+/* 4. ESTRUCTURA DE LA PÁGINA */
+header {
+    background-color: var(--color-primario);
+    color: var(--color-superficie);
+    text-align: center;
+    padding: 2rem var(--espacio);
+}
+
+header h1 {
+    color: var(--color-superficie);
+}
+
+nav {
+    margin-top: var(--espacio);
+}
+
+nav a {
+    display: inline-block;
+    color: var(--color-superficie);
+    padding: 0.4rem 0.8rem;
+    margin: 0 0.25rem;
+    border-radius: var(--radio);
+}
+
+nav a:hover {
+    background-color: var(--color-superficie);
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem var(--espacio);
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+#menu ul {
+    margin-left: 1.5rem;
+}
+
+footer {
+    background-color: var(--color-acento);
+    color: var(--color-superficie);
+    text-align: center;
+    padding: 1.5rem var(--espacio);
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+
+/* 5. FORMULARIO */
+
+/* Oculta los <br> del HTML: el espacio lo controlan los margin */
+br {
+    display: none;
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+fieldset {
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1rem 1.25rem 0.25rem;
+    margin-bottom: 1.5rem;
+}
+
+legend {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--color-primario);
+    padding: 0 0.5rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.35rem;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: var(--espacio);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Checkbox en línea con su texto */
+.check {
+    display: inline-block;
+    width: auto;
+    margin-right: 0.5rem;
+    margin-bottom: 0;
+}
+
+.label-check {
+    display: inline-block;
+    font-weight: normal;
+    margin-bottom: var(--espacio);
+}
+
+
+/* 6. BOTÓN DE ENVÍO */
+button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--color-superficie);
+    background-color: var(--color-primario);
+    border: 1px solid var(--color-primario);
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--color-acento);
+    border-color: var(--color-acento);
+}

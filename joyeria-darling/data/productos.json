@@ -1,0 +1,166 @@
+[
+  {
+    "id": 1,
+    "nombre": "Anillo Lorraine",
+    "precio": 85000,
+    "precioOferta": 69000,
+    "stock": 4,
+    "coleccion": "Verano",
+    "imagen": "img/anillo-lorraine.svg",
+    "descripcion": "Anillo en oro de 18k con un zafiro central.",
+    "destacado": true
+  },
+  {
+    "id": 2,
+    "nombre": "Collar Brisa Marina",
+    "precio": 120000,
+    "precioOferta": null,
+    "stock": 6,
+    "coleccion": "Verano",
+    "imagen": "img/collar-brisa-marina.svg",
+    "descripcion": "Cadena fina de oro con un dije de piedra verde claro."
+  },
+  {
+    "id": 3,
+    "nombre": "Aretes Sol de Playa",
+    "precio": 54000,
+    "precioOferta": 42000,
+    "stock": 8,
+    "coleccion": "Verano",
+    "imagen": "img/aretes-sol-de-playa.svg",
+    "descripcion": "Aretes colgantes de oro con piedras luminosas."
+  },
+  {
+    "id": 4,
+    "nombre": "Pulsera Coral",
+    "precio": 76000,
+    "precioOferta": null,
+    "stock": 0,
+    "coleccion": "Verano",
+    "imagen": "img/pulsera-coral.svg",
+    "descripcion": "Pulsera rígida de oro con piedras color coral."
+  },
+  {
+    "id": 5,
+    "nombre": "Anillo Eterno",
+    "precio": 145000,
+    "precioOferta": null,
+    "stock": 3,
+    "coleccion": "Clásica",
+    "imagen": "img/anillo-eterno.svg",
+    "descripcion": "Anillo clásico de oro de 18k con rubí central.",
+    "destacado": true
+  },
+  {
+    "id": 6,
+    "nombre": "Collar Perla Dorada",
+    "precio": 98000,
+    "precioOferta": 79000,
+    "stock": 5,
+    "coleccion": "Clásica",
+    "imagen": "img/collar-perla-dorada.svg",
+    "descripcion": "Collar delicado con dije dorado, ideal para uso diario."
+  },
+  {
+    "id": 7,
+    "nombre": "Aretes Clásicos",
+    "precio": 62000,
+    "precioOferta": null,
+    "stock": 10,
+    "coleccion": "Clásica",
+    "imagen": "img/aretes-clasicos.svg",
+    "descripcion": "Aretes de oro con piedra verde oscuro, atemporales."
+  },
+  {
+    "id": 8,
+    "nombre": "Pulsera Lazo",
+    "precio": 88000,
+    "precioOferta": null,
+    "stock": 2,
+    "coleccion": "Clásica",
+    "imagen": "img/pulsera-lazo.svg",
+    "descripcion": "Pulsera de oro con piedras engastadas a mano."
+  },
+  {
+    "id": 9,
+    "nombre": "Anillo Selva",
+    "precio": 132000,
+    "precioOferta": 110000,
+    "stock": 3,
+    "coleccion": "Esmeralda",
+    "imagen": "img/anillo-selva.svg",
+    "descripcion": "Anillo de oro con una esmeralda de corte brillante.",
+    "destacado": true
+  },
+  {
+    "id": 10,
+    "nombre": "Collar Esmeralda Real",
+    "precio": 210000,
+    "precioOferta": null,
+    "stock": 2,
+    "coleccion": "Esmeralda",
+    "imagen": "img/collar-esmeralda-real.svg",
+    "descripcion": "Collar de oro de 18k con esmeralda colgante."
+  },
+  {
+    "id": 11,
+    "nombre": "Aretes Hoja Verde",
+    "precio": 71000,
+    "precioOferta": 58000,
+    "stock": 6,
+    "coleccion": "Esmeralda",
+    "imagen": "img/aretes-hoja-verde.svg",
+    "descripcion": "Aretes inspirados en hojas con piedras verdes."
+  },
+  {
+    "id": 12,
+    "nombre": "Pulsera Jade",
+    "precio": 93000,
+    "precioOferta": null,
+    "stock": 0,
+    "coleccion": "Esmeralda",
+    "imagen": "img/pulsera-jade.svg",
+    "descripcion": "Pulsera de oro con detalles en tonos de jade."
+  },
+  {
+    "id": 13,
+    "nombre": "Anillo Compromiso Aurora",
+    "precio": 260000,
+    "precioOferta": null,
+    "stock": 2,
+    "coleccion": "Nupcial",
+    "imagen": "img/anillo-compromiso-aurora.svg",
+    "descripcion": "Anillo de compromiso en oro con gema central brillante."
+  },
+  {
+    "id": 14,
+    "nombre": "Collar Velo",
+    "precio": 175000,
+    "precioOferta": 149000,
+    "stock": 4,
+    "coleccion": "Nupcial",
+    "imagen": "img/collar-velo.svg",
+    "descripcion": "Collar nupcial de oro con dije en forma de diamante.",
+    "destacado": true
+  },
+  {
+    "id": 15,
+    "nombre": "Aretes Gota de Rocío",
+    "precio": 83000,
+    "precioOferta": null,
+    "stock": 7,
+    "coleccion": "Nupcial",
+    "imagen": "img/aretes-gota-de-rocio.svg",
+    "descripcion": "Aretes largos de oro con piedra en forma de gota."
+  },
+  {
+    "id": 16,
+    "nombre": "Pulsera Alianza",
+    "precio": 105000,
+    "precioOferta": 89000,
+    "stock": 5,
+    "coleccion": "Nupcial",
+    "imagen": "img/pulsera-alianza.svg",
+    "descripcion": "Pulsera de oro con piedras para el día especial."
+  }
+]

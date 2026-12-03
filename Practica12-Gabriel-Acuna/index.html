@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasaporte Gallo Pinto</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Pasaporte Gallo Pinto</h1>
+    <p>Trueno recorre las siete provincias comiendo en sodas. Registrá cada visita y sellá tu pasaporte.</p>
+  </header>
+
+  <main class="contenido">
+    <section class="panel panel-registro" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registrar visita</h2>
+
+      <form id="form-visita" novalidate>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="soda">Nombre de la soda</label>
+            <input type="text" id="soda" name="soda" placeholder="Ej. Soda Doña Ana" autocomplete="off" aria-describedby="error-soda">
+            <p id="error-soda" class="mensaje-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <select id="provincia" name="provincia" aria-describedby="error-provincia">
+              <option value="">Elegí una provincia</option>
+              <option value="San José">San José</option>
+              <option value="Alajuela">Alajuela</option>
+              <option value="Cartago">Cartago</option>
+              <option value="Heredia">Heredia</option>
+              <option value="Guanacaste">Guanacaste</option>
+              <option value="Puntarenas">Puntarenas</option>
+              <option value="Limón">Limón</option>
+            </select>
+            <p id="error-provincia" class="mensaje-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="plato">Plato que pidió</label>
+            <input type="text" id="plato" name="plato" placeholder="Ej. Casado con pescado" autocomplete="off" aria-describedby="error-plato">
+            <p id="error-plato" class="mensaje-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="calificacion">Calificación (1 a 5 estrellas)</label>
+            <input type="number" id="calificacion" name="calificacion" min="1" max="5" step="1" inputmode="numeric" placeholder="Ej. 4" aria-describedby="error-calificacion">
+            <p id="error-calificacion" class="mensaje-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de la visita</label>
+            <input type="date" id="fecha" name="fecha" aria-describedby="error-fecha">
+            <p id="error-fecha" class="mensaje-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="compa">Compa de viaje</label>
+            <select id="compa" name="compa" disabled aria-describedby="mensaje-compas">
+              <option value="">Cargando compas...</option>
+            </select>
+            <p id="mensaje-compas" class="aviso-error oculto" role="alert"></p>
+          </div>
+
+          <div class="campo campo-completo">
+            <label class="opcion" for="volveria">
+              <input type="checkbox" id="volveria" name="volveria">
+              ¿Volvería?
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Registrar visita</button>
+        <p id="mensaje-formulario" class="mensaje-formulario" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel panel-pasaporte" aria-labelledby="titulo-pasaporte">
+      <h2 id="titulo-pasaporte">Pasaporte de Trueno</h2>
+
+      <div class="resumen">
+        <div class="dato">
+          <p class="dato-valor" id="resumen-total">0</p>
+          <p class="dato-etiqueta">Sodas visitadas</p>
+        </div>
+        <div class="dato">
+          <p class="dato-valor" id="resumen-promedio">—</p>
+          <p class="dato-etiqueta">Calificación promedio</p>
+        </div>
+        <div class="dato">
+          <p class="dato-valor" id="resumen-provincias">0 de 7</p>
+          <p class="dato-etiqueta">Provincias selladas</p>
+        </div>
+      </div>
+
+      <ul id="sellos" class="sellos" aria-label="Provincias selladas"></ul>
+      <p id="mensaje-completo" class="mensaje-completo oculto" role="status"></p>
+
+      <div class="filtro">
+        <label for="filtro-provincia">Filtrar por provincia</label>
+        <select id="filtro-provincia" name="filtro-provincia">
+          <option value="todas">Todas</option>
+          <option value="San José">San José</option>
+          <option value="Alajuela">Alajuela</option>
+          <option value="Cartago">Cartago</option>
+          <option value="Heredia">Heredia</option>
+          <option value="Guanacaste">Guanacaste</option>
+          <option value="Puntarenas">Puntarenas</option>
+          <option value="Limón">Limón</option>
+        </select>
+      </div>
+
+      <p id="mensaje-vacio" class="mensaje-vacio oculto"></p>
+      <div id="lista-visitas" class="tarjetas"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Pasaporte Gallo Pinto · Práctica 12 · Hecho con paciencia de perezoso.</p>
+  </footer>
+</body>
+</html>

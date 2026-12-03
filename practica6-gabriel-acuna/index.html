@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante La Bella Italia</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Uso article para cada plato del menú porque representa
+         contenido independiente. Uso section para agrupar
+         las partes principales de la página. -->
+
+    <header>
+        <h1>La Bella Italia</h1>
+        <p>Restaurante de comida italiana</p>
+
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="reservacion.html">Reservación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Bienvenidos a La Bella Italia</h2>
+            <p>
+                Disfrutá de los sabores tradicionales de Italia
+                en nuestro restaurante. Preparamos pastas,
+                pizzas y otros platillos con ingredientes frescos.
+            </p>
+        </section>
+
+        <!-- Imagen de comida italiana antes del menú -->
+        <img class="imagen-principal"
+             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqAg1W6sc0kKt8nwsWjIyJ1Xh8CHfe6eHt6qq47kCXGw&s=10"
+             alt="Comida italiana"
+             width="600">
+
+        <section id="menu">
+            <h2>Nuestro menú</h2>
+
+            <article class="card">
+                <h3>Pasta a la boloñesa</h3>
+                <p>
+                    Pasta acompañada de salsa de tomate,
+                    carne molida y especias italianas.
+                </p>
+                <p class="precio">Precio: ₡4500</p>
+            </article>
+
+            <article class="card card--favorito">
+                <h3>Pizza Margarita</h3>
+                <p>
+                    Pizza tradicional con salsa de tomate,
+                    queso mozzarella y albahaca fresca.
+                </p>
+                <p class="precio">Precio: ₡5500</p>
+            </article>
+
+            <article class="card card--nuevo">
+                <h3>Lasaña de carne</h3>
+                <p>
+                    Capas de pasta rellenas de carne,
+                    salsa de tomate y queso gratinado.
+                </p>
+                <p class="precio">Precio: ₡5000</p>
+            </article>
+
+        </section>
+
+        <section id="nosotros">
+            <h2>Sobre nosotros</h2>
+            <p>
+                La Bella Italia es un restaurante dedicado
+                a ofrecer comida italiana en un ambiente
+                familiar. Nuestro objetivo es compartir
+                el sabor de la cocina italiana con
+                nuestros clientes.
+            </p>
+        </section>
+
+        <aside class="destacado">
+            <h2>Especial del día</h2>
+            <p>
+                Todos los viernes ofrecemos una promoción
+                de pizza Margarita con una bebida incluida.
+            </p>
+        </aside>
+
+    </main>
+
+    <footer id="contacto">
+        <h2>Contacto</h2>
+        <p>Dirección: San José, Costa Rica</p>
+        <p>Teléfono: <a href="tel:+50622222222">2222-2222</a></p>
+        <p>
+            Correo:
+            <a href="mailto:info@labellaitalia.com">
+                info@labellaitalia.com
+            </a>
+        </p>
+        <p>© 2026 La Bella Italia</p>
+    </footer>
+
+</body>
+</html>

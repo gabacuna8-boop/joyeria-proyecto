@@ -1,0 +1,185 @@
+/* Paleta: pizarra del aula, tiza y lápices de colores */
+:root {
+  --color-pizarra: #1f3d36;
+  --color-pizarra-claro: #2d5a4e;
+  --color-tiza: #f7f5ee;
+  --color-papel: #ffffff;
+  --color-texto: #1d2a27;
+  --color-texto-suave: #5a6b66;
+  --color-borde: #d5dbd8;
+  --color-aprobado: #2e7d4f;
+  --color-aplazado: #c98a00;
+  --color-reprobado: #b3382c;
+  --color-fondo-aprobado: #e3f3ea;
+  --color-fondo-aplazado: #fdf1d4;
+  --color-fondo-reprobado: #fae3e0;
+  --radio: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-tiza);
+}
+
+/* ---------- Base (móvil) ---------- */
+.pagina {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0 2rem;
+}
+
+.encabezado {
+  background: var(--color-pizarra);
+  color: var(--color-tiza);
+  padding: 1.5rem 1rem;
+  border-bottom: 6px solid var(--color-aplazado);
+}
+
+.encabezado h1 { margin: 0 0 0.25rem; font-size: 1.6rem; line-height: 1.2; }
+.encabezado p { margin: 0; color: #cfe0da; }
+
+.panel {
+  background: var(--color-papel);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  margin: 1rem;
+  padding: 1rem;
+}
+
+.panel h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+
+label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 1.2rem;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-tiza);
+  color: var(--color-texto);
+}
+
+input[type="text"]:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--color-aplazado);
+  outline-offset: 2px;
+}
+
+.botones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+.btn {
+  flex: 1 1 8rem;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 2px solid var(--color-pizarra);
+  cursor: pointer;
+}
+
+.btn-principal { background: var(--color-pizarra); color: var(--color-tiza); }
+.btn-principal:hover { background: var(--color-pizarra-claro); }
+.btn-secundario { background: var(--color-papel); color: var(--color-pizarra); }
+.btn-secundario:hover { background: var(--color-tiza); }
+
+.mensaje-error {
+  margin: 0.75rem 0 0;
+  color: var(--color-reprobado);
+  font-weight: 600;
+  min-height: 1.5rem;
+}
+
+.vacio { margin: 0; color: var(--color-texto-suave); }
+
+/* ---------- Resultado ---------- */
+.veredicto {
+  margin: 0 0 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border-left: 8px solid var(--color-borde);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.veredicto small { display: block; font-weight: 400; color: var(--color-texto-suave); }
+
+.estado-aprobado { background: var(--color-fondo-aprobado); border-left-color: var(--color-aprobado); }
+.estado-aplazado { background: var(--color-fondo-aplazado); border-left-color: var(--color-aplazado); }
+.estado-reprobado { background: var(--color-fondo-reprobado); border-left-color: var(--color-reprobado); }
+
+.puntos { margin: 0 0 1rem; }
+
+.escala {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tramo {
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-tiza);
+  color: var(--color-texto-suave);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tramo.tramo-aprobado { border-color: var(--color-aprobado); }
+.tramo.tramo-aplazado { border-color: var(--color-aplazado); }
+.tramo.tramo-reprobado { border-color: var(--color-reprobado); }
+
+.tramo.actual { color: var(--color-papel); }
+.tramo.actual.tramo-aprobado { background: var(--color-aprobado); }
+.tramo.actual.tramo-aplazado { background: var(--color-aplazado); }
+.tramo.actual.tramo-reprobado { background: var(--color-reprobado); }
+
+/* ---------- Breakpoint 1: 600px ---------- */
+@media (min-width: 600px) {
+  .encabezado { padding: 2rem 1.5rem; }
+  .encabezado h1 { font-size: 2rem; }
+  .panel { margin: 1.25rem 1.5rem; padding: 1.5rem; }
+  .btn { flex: 0 1 auto; min-width: 9rem; }
+  .escala { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* ---------- Breakpoint 2: 900px ---------- */
+@media (min-width: 900px) {
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "encabezado encabezado"
+      "formulario resultados";
+    gap: 0 1rem;
+    align-items: start;
+    padding: 0 1.5rem 2rem;
+  }
+  .encabezado { grid-area: encabezado; margin: 0 -1.5rem; padding: 2rem 1.5rem; }
+  .panel { margin: 1.5rem 0 0; }
+  .panel-formulario { grid-area: formulario; }
+  .panel-resultados { grid-area: resultados; }
+}
+
+/* ---------- Breakpoint 3: 1200px ---------- */
+@media (min-width: 1200px) {
+  .pagina { max-width: 1200px; padding: 0 0 3rem; }
+  .encabezado { margin: 0; padding: 2.5rem 2rem; border-radius: 0 0 var(--radio) var(--radio); }
+  .encabezado h1 { font-size: 2.4rem; }
+  .panel { padding: 2rem; }
+  .escala { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El calificador del cole</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="encabezado">
+      <h1>El calificador del cole</h1>
+      <p>Escribí una nota de 0 a 100 y la profe Marta ve el resultado al instante.</p>
+    </header>
+
+    <section class="panel panel-formulario" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Nota del estudiante</h2>
+      <label for="nota">Nota (0 a 100)</label>
+      <input type="text" id="nota" inputmode="decimal" autocomplete="off" placeholder="Ejemplo: 85">
+      <div class="botones">
+        <button type="button" id="btn-calcular" class="btn btn-principal">Calcular</button>
+        <button type="button" id="btn-limpiar" class="btn btn-secundario">Limpiar</button>
+      </div>
+      <p id="mensaje-error" class="mensaje-error" role="alert"></p>
+    </section>
+
+    <section class="panel panel-resultados" aria-labelledby="titulo-res" aria-live="polite">
+      <h2 id="titulo-res">Resultado</h2>
+      <div id="resultados">
+        <p class="vacio">Todavía no hay una nota calculada.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

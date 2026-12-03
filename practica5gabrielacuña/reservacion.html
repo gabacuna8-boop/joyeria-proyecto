@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante La Bella Italia</title>
+    <link rel="stylesheet" href="preactica5.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Restaurante La Bella Italia</h1>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#reservacion">Reservación</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Bienvenidos</h2>
+
+            <p>
+                Somos un restaurante de comida italiana donde ofrecemos
+                pizzas, pastas y otros platos tradicionales.
+            </p>
+        </section>
+
+        <section id="menu">
+            <h2>Nuestro menú</h2>
+
+            <ul>
+                <li>Pizza Margarita</li>
+                <li>Lasagna</li>
+                <li>Spaghetti Carbonara</li>
+                <li>Ravioles</li>
+            </ul>
+        </section>
+
+        <section id="reservacion">
+            <h2>Reservación de mesa</h2>
+
+            <p>
+                Complete el siguiente formulario para solicitar una reservación.
+            </p>
+
+            <form>
+
+                <fieldset>
+                    <legend>Datos personales</legend>
+
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre"
+                           required minlength="3" maxlength="50">
+
+                    <br><br>
+
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" name="correo" required>
+
+                    <br><br>
+
+                    <label for="telefono">Número de teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono"
+                           pattern="[0-9]{8}" required>
+
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Datos de la reservación</legend>
+
+                    <label for="fecha">Fecha de la reservación:</label>
+                    <input type="date" id="fecha" name="fecha" required>
+
+                    <br><br>
+
+                    <label for="hora">Hora de la reservación:</label>
+                    <input type="time" id="hora" name="hora" required>
+
+                    <br><br>
+
+                    <label for="personas">Cantidad de personas:</label>
+                    <input type="number" id="personas" name="personas"
+                           min="1" max="10" required>
+
+                    <br><br>
+
+                    <label for="mesa">Tipo de mesa:</label>
+
+                    <select id="mesa" name="mesa" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="interior">Mesa en el interior</option>
+                        <option value="terraza">Mesa en la terraza</option>
+                        <option value="privada">Mesa privada</option>
+                    </select>
+
+                    <br><br>
+
+                    <input type="checkbox" class="check" id="confirmacion" name="confirmacion" required>
+
+                    <label for="confirmacion" class="label-check">
+                        Confirmo que los datos ingresados son correctos.
+                    </label>
+
+                    <br><br>
+
+                    <label for="comentarios">Comentarios o solicitudes especiales:</label>
+
+                    <br>
+
+                    <textarea id="comentarios" name="comentarios"
+                              minlength="5" maxlength="200"></textarea>
+
+                </fieldset>
+
+                <br>
+
+                <button type="submit">Solicitar reservación</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Restaurante La Bella Italia</p>
+    </footer>
+
+</body>
+
+</html>

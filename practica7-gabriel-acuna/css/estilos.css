@@ -1,0 +1,225 @@
+/* ===== Paleta (único lugar con colores literales) ===== */
+:root {
+  --fondo: #f3efe2;
+  --superficie: #ffffff;
+  --texto: #1f2a1c;
+  --texto-suave: #55604f;
+  --borde: #c9c3ad;
+  --local: #1f6b3a;
+  --visitante: #c2531b;
+  --texto-boton: #ffffff;
+  --sombra: rgba(31, 42, 28, 0.15);
+
+  /* Paleta del modo noche */
+  --fondo-noche: #101a14;
+  --superficie-noche: #1b2a21;
+  --texto-noche: #f1ecd8;
+  --texto-suave-noche: #b7c2ac;
+  --borde-noche: #3a4d40;
+  --local-noche: #4fbf7a;
+  --visitante-noche: #f08a4b;
+  --texto-boton-noche: #101a14;
+}
+
+/* ===== Base (mobile-first) ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  transition: background 0.3s, color 0.3s;
+}
+
+.marcador {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.titulo {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* Celular: equipos uno debajo del otro */
+.equipos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.equipo {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 1rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px var(--sombra);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.equipo-local {
+  border-top: 8px solid var(--local);
+}
+
+.equipo-visitante {
+  border-top: 8px solid var(--visitante);
+}
+
+.equipo-nombre {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.equipo-goles {
+  margin: 0.5rem 0 1rem;
+  font-size: 5rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.mensaje {
+  margin: 1.25rem 0;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--texto-suave);
+}
+
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+/* ===== Botones ===== */
+.boton {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: bold;
+  color: var(--texto-boton);
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.boton-local {
+  background: var(--local);
+}
+
+.boton-visitante {
+  background: var(--visitante);
+}
+
+.boton-secundario {
+  background: var(--superficie);
+  color: var(--texto);
+  border-color: var(--borde);
+}
+
+/* ===== Modo noche (se activa con classList.toggle) ===== */
+body.modo-noche {
+  background: var(--fondo-noche);
+  color: var(--texto-noche);
+}
+
+body.modo-noche .equipo {
+  background: var(--superficie-noche);
+  border-color: var(--borde-noche);
+}
+
+body.modo-noche .equipo-local {
+  border-top-color: var(--local-noche);
+}
+
+body.modo-noche .equipo-visitante {
+  border-top-color: var(--visitante-noche);
+}
+
+body.modo-noche .mensaje {
+  color: var(--texto-suave-noche);
+}
+
+body.modo-noche .boton-local {
+  background: var(--local-noche);
+  color: var(--texto-boton-noche);
+}
+
+body.modo-noche .boton-visitante {
+  background: var(--visitante-noche);
+  color: var(--texto-boton-noche);
+}
+
+body.modo-noche .boton-secundario {
+  background: var(--superficie-noche);
+  color: var(--texto-noche);
+  border-color: var(--borde-noche);
+}
+
+body.modo-noche .boton:focus-visible {
+  outline-color: var(--texto-noche);
+}
+
+/* ===== Breakpoint 1: 600px - botones secundarios en fila ===== */
+@media (min-width: 600px) {
+  .titulo {
+    font-size: 2rem;
+  }
+
+  .acciones {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Breakpoint 2: 900px - equipos lado a lado ===== */
+@media (min-width: 900px) {
+  .marcador {
+    max-width: 56rem;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .equipos {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .equipo-goles {
+    font-size: 6.5rem;
+  }
+}
+
+/* ===== Breakpoint 3: 1200px - marcador más grande ===== */
+@media (min-width: 1200px) {
+  .marcador {
+    max-width: 72rem;
+  }
+
+  .titulo {
+    font-size: 2.6rem;
+  }
+
+  .equipo-nombre {
+    font-size: 2rem;
+  }
+
+  .equipo-goles {
+    font-size: 9rem;
+  }
+
+  .mensaje {
+    font-size: 1.5rem;
+  }
+}

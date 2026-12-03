@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darling · Joyería de lujo</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-fila">
+      <button class="logo" type="button" data-accion="vista" data-vista="inicio">Darling</button>
+      <nav class="menu" aria-label="Navegación principal">
+        <button type="button" data-accion="vista" data-vista="inicio">Inicio</button>
+        <button type="button" data-accion="vista" data-vista="catalogo">Catálogo</button>
+        <button type="button" data-accion="vista" data-vista="admin">Administración</button>
+        <button type="button" class="btn-carrito" data-accion="vista" data-vista="carrito" aria-label="Ver carrito">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Carrito</span>
+          <span id="contador-carrito" class="contador">0</span>
+        </button>
+      </nav>
+    </div>
+    <div class="contenedor clientes-barra">
+      <label for="select-cliente">Cliente activo</label>
+      <select id="select-cliente"></select>
+      <button type="button" class="btn-mini" data-accion="nuevo-cliente">Nuevo</button>
+      <button type="button" class="btn-mini" id="btn-renombrar" data-accion="renombrar-cliente">Renombrar</button>
+      <button type="button" class="btn-mini" id="btn-eliminar" data-accion="eliminar-cliente">Eliminar</button>
+      <span id="pista-cliente" class="pista">Crea un cliente para empezar a comprar.</span>
+    </div>
+  </header>
+
+  <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <section id="estado-carga" class="estado contenedor" aria-live="polite">
+      <p>Cargando catálogo…</p>
+    </section>
+    <section id="estado-error" class="estado contenedor" hidden>
+      <h2>No pudimos cargar el catálogo</h2>
+      <p id="texto-error"></p>
+      <button type="button" class="btn" data-accion="reintentar">Reintentar</button>
+    </section>
+
+    <!-- 1. Inicio -->
+    <section id="vista-inicio" class="vista" hidden>
+      <div class="hero">
+        <div class="contenedor hero-contenido">
+          <h1>Piezas que cuentan tu historia</h1>
+          <p>Oro de 18k, piedras seleccionadas y diseños hechos para durar toda la vida.</p>
+          <button type="button" class="btn btn-dorado" data-accion="vista" data-vista="catalogo">Explorar el catálogo</button>
+        </div>
+      </div>
+      <div class="contenedor">
+        <section class="bloque">
+          <h2>Productos destacados</h2>
+          <div id="grid-destacados" class="grid"></div>
+        </section>
+        <section class="bloque">
+          <h2>Colecciones</h2>
+          <div id="grid-colecciones" class="grid-colecciones"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 2. Catálogo -->
+    <section id="vista-catalogo" class="vista contenedor" hidden>
+      <h2>Catálogo</h2>
+      <form id="form-filtros" class="filtros" aria-label="Filtros del catálogo">
+        <div class="campo">
+          <label for="filtro-coleccion">Colección</label>
+          <select id="filtro-coleccion"></select>
+        </div>
+        <label class="check"><input type="checkbox" id="filtro-oferta"> Solo en oferta</label>
+        <label class="check"><input type="checkbox" id="filtro-stock"> Solo con stock</label>
+      </form>
+      <p id="resultados" class="resultados"></p>
+      <div id="grid-catalogo" class="grid"></div>
+    </section>
+
+    <!-- 3. Detalle -->
+    <section id="vista-detalle" class="vista contenedor" hidden>
+      <button type="button" class="btn-texto" data-accion="vista" data-vista="catalogo">← Volver al catálogo</button>
+      <div id="detalle-contenido"></div>
+      <section id="relacionados" class="bloque">
+        <h3>También te puede gustar</h3>
+        <div id="grid-relacionados" class="grid"></div>
+      </section>
+    </section>
+
+    <!-- 4. Carrito -->
+    <section id="vista-carrito" class="vista contenedor" hidden>
+      <h2>Carrito de <span id="nombre-cliente-carrito"></span></h2>
+      <div id="carrito-contenido"></div>
+      <section class="bloque">
+        <h3>Historial de pedidos</h3>
+        <div id="historial"></div>
+      </section>
+    </section>
+
+    <!-- 5. Administración -->
+    <section id="vista-admin" class="vista contenedor" hidden>
+      <h2>Panel de administración</h2>
+      <section class="bloque">
+        <h3>Agregar producto</h3>
+        <form id="form-producto" class="formulario" novalidate>
+          <div class="campo">
+            <label for="p-nombre">Nombre</label>
+            <input id="p-nombre" name="nombre" type="text" required>
+            <span class="error" data-error="nombre"></span>
+          </div>
+          <div class="campo">
+            <label for="p-coleccion">Colección</label>
+            <select id="p-coleccion" name="coleccion" required></select>
+            <span class="error" data-error="coleccion"></span>
+          </div>
+          <div class="campo">
+            <label for="p-precio">Precio (₡)</label>
+            <input id="p-precio" name="precio" type="number" min="1" step="1" required>
+            <span class="error" data-error="precio"></span>
+          </div>
+          <div class="campo">
+            <label for="p-oferta">Precio de oferta (₡, opcional)</label>
+            <input id="p-oferta" name="precioOferta" type="number" min="1" step="1">
+            <span class="error" data-error="precioOferta"></span>
+          </div>
+          <div class="campo">
+            <label for="p-stock">Stock</label>
+            <input id="p-stock" name="stock" type="number" min="0" step="1" required>
+            <span class="error" data-error="stock"></span>
+          </div>
+          <div class="campo">
+            <label for="p-imagen">Ruta de la imagen</label>
+            <input id="p-imagen" name="imagen" type="text" placeholder="img/mi-producto.svg" required>
+            <span class="error" data-error="imagen"></span>
+          </div>
+          <div class="campo campo-ancho">
+            <label for="p-descripcion">Descripción</label>
+            <textarea id="p-descripcion" name="descripcion" rows="3"></textarea>
+          </div>
+          <div class="campo-ancho">
+            <button type="submit" class="btn">Agregar producto</button>
+          </div>
+        </form>
+      </section>
+      <section class="bloque">
+        <h3>Todos los productos</h3>
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <thead>
+              <tr><th>ID</th><th>Imagen</th><th>Nombre</th><th>Colección</th><th>Precio</th><th>Oferta</th><th>Stock</th><th>Origen</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla-productos"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Darling · Joyería de lujo · Proyecto final de Ingeniería de Software</p>
+    </div>
+  </footer>
+
+  <!-- Diálogo: crear / renombrar cliente -->
+  <dialog id="dlg-cliente">
+    <form id="form-cliente" novalidate>
+      <h3 id="titulo-cliente">Nuevo cliente</h3>
+      <div class="campo">
+        <label for="c-nombre">Nombre del cliente</label>
+        <input id="c-nombre" name="nombre" type="text" required minlength="3" autocomplete="off">
+        <span class="error" data-error="nombre"></span>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn-secundario" data-accion="cerrar-dialogo">Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Diálogo: editar precio, oferta y stock -->
+  <dialog id="dlg-editar">
+    <form id="form-editar" novalidate>
+      <h3 id="titulo-editar">Editar producto</h3>
+      <div class="campo">
+        <label for="e-precio">Precio (₡)</label>
+        <input id="e-precio" name="precio" type="number" min="1" step="1" required>
+        <span class="error" data-error="precio"></span>
+      </div>
+      <div class="campo">
+        <label for="e-oferta">Precio de oferta (₡, vacío si no hay oferta)</label>
+        <input id="e-oferta" name="precioOferta" type="number" min="1" step="1">
+        <span class="error" data-error="precioOferta"></span>
+      </div>
+      <div class="campo">
+        <label for="e-stock">Stock</label>
+        <input id="e-stock" name="stock" type="number" min="0" step="1" required>
+        <span class="error" data-error="stock"></span>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn-secundario" data-accion="cerrar-dialogo">Cancelar</button>
+        <button type="submit" class="btn">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

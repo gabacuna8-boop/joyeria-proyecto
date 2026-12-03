@@ -1,0 +1,275 @@
+:root {
+  --color-fondo: #fbf5e6;
+  --color-papel: #ffffff;
+  --color-verde: #2d6a4f;
+  --color-verde-oscuro: #1b4332;
+  --color-verde-suave: #e3f1e8;
+  --color-rojo: #c8442f;
+  --color-amarillo: #f2b134;
+  --color-amarillo-suave: #fff1cc;
+  --color-texto: #2b2a26;
+  --color-texto-suave: #655f52;
+  --color-borde: #d9cfb8;
+  --color-error: #b3261e;
+  --color-error-fondo: #fcebea;
+  --radio: 10px;
+  --espacio: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+.oculto { display: none; }
+
+/* ---------- Base (móvil: una columna) ---------- */
+.encabezado {
+  background: var(--color-verde);
+  color: var(--color-papel);
+  padding: 1.25rem var(--espacio);
+  border-bottom: 6px solid var(--color-amarillo);
+}
+.encabezado h1 { margin: 0 0 0.25rem; font-size: 1.6rem; line-height: 1.2; }
+.encabezado p { margin: 0; }
+
+.contenido {
+  width: 100%;
+  padding: var(--espacio);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio);
+}
+
+.panel {
+  background: var(--color-papel);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio);
+  min-width: 0;
+}
+.panel h2 { margin: 0 0 0.9rem; font-size: 1.25rem; }
+
+/* Formulario */
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+.campo { min-width: 0; }
+
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+input:hover,
+select:hover { border-color: var(--color-verde); }
+
+input:focus-visible,
+select:focus-visible,
+.btn:focus-visible,
+.btn-tarjeta:focus-visible {
+  outline: 3px solid var(--color-amarillo);
+  outline-offset: 2px;
+}
+
+select:disabled { opacity: 0.7; cursor: wait; }
+
+.opcion { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; margin: 0; cursor: pointer; }
+.opcion input { width: 1.2rem; height: 1.2rem; accent-color: var(--color-verde); }
+
+.campo-invalido { border-color: var(--color-error); background: var(--color-error-fondo); }
+
+.mensaje-error {
+  margin: 0.3rem 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.mensaje-error:empty { display: none; }
+.mensaje-error::before { content: "✕ "; }
+
+.aviso-error {
+  margin: 0.4rem 0 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--color-error-fondo);
+  border-left: 6px solid var(--color-error);
+  border-radius: 8px;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn {
+  margin-top: 1.1rem;
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.75rem 1.2rem;
+  border-radius: 8px;
+  border: 2px solid var(--color-verde);
+  background: var(--color-verde);
+  color: var(--color-papel);
+  cursor: pointer;
+}
+.btn:hover { background: var(--color-verde-oscuro); border-color: var(--color-verde-oscuro); }
+
+.mensaje-formulario { margin: 0.6rem 0 0; min-height: 1.5rem; color: var(--color-verde); font-weight: 600; }
+
+/* ---------- Resumen del pasaporte ---------- */
+.resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.dato {
+  padding: 0.7rem 0.9rem;
+  background: var(--color-verde-suave);
+  border-left: 6px solid var(--color-verde);
+  border-radius: 8px;
+}
+.dato p { margin: 0; }
+.dato-valor { font-size: 1.6rem; font-weight: 800; color: var(--color-verde-oscuro); line-height: 1.2; }
+.dato-etiqueta { font-size: 0.85rem; color: var(--color-texto-suave); }
+
+.sellos { list-style: none; margin: 0 0 0.9rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sello {
+  padding: 0.2rem 0.7rem;
+  border: 2px dashed var(--color-borde);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+.sello.sellada {
+  border-style: solid;
+  border-color: var(--color-rojo);
+  background: var(--color-rojo);
+  color: var(--color-papel);
+  font-weight: 700;
+}
+
+.mensaje-completo {
+  margin: 0 0 0.9rem;
+  padding: 0.8rem 1rem;
+  background: var(--color-amarillo-suave);
+  border: 2px solid var(--color-amarillo);
+  border-radius: var(--radio);
+  font-weight: 700;
+  text-align: center;
+}
+
+.filtro { margin-bottom: 0.9rem; }
+
+.mensaje-vacio {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--color-texto-suave);
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem;
+  background: var(--color-papel);
+  border: 2px solid var(--color-borde);
+  border-top: 6px solid var(--color-verde);
+  border-radius: var(--radio);
+  overflow-wrap: anywhere;
+}
+.tarjeta:hover { border-color: var(--color-verde); }
+.tarjeta h3 { margin: 0; font-size: 1.1rem; }
+.tarjeta .provincia { margin: 0; color: var(--color-rojo); font-weight: 700; }
+.tarjeta dl { margin: 0.3rem 0 0.5rem; font-size: 0.93rem; }
+.tarjeta dt { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; color: var(--color-verde-oscuro); }
+.tarjeta dd { margin: 0 0 0.3rem; }
+
+.tarjeta.favorita {
+  background: var(--color-amarillo-suave);
+  border-color: var(--color-amarillo);
+  border-top-color: var(--color-amarillo);
+}
+
+.acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+.btn-tarjeta {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 2px solid var(--color-verde);
+  background: var(--color-papel);
+  color: var(--color-verde);
+  cursor: pointer;
+}
+.btn-tarjeta:hover { background: var(--color-verde-suave); }
+.btn-tarjeta.activa { background: var(--color-amarillo); border-color: var(--color-amarillo); color: var(--color-texto); }
+.btn-borrar { border-color: var(--color-error); color: var(--color-error); }
+.btn-borrar:hover { background: var(--color-error-fondo); }
+
+.pie {
+  padding: 1rem var(--espacio) 2rem;
+  text-align: center;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+.pie p { margin: 0; }
+
+/* ---------- Breakpoint 1: 700px ---------- */
+@media (min-width: 700px) {
+  .encabezado { padding: 1.75rem 1.5rem; }
+  .encabezado h1 { font-size: 2.1rem; }
+  .contenido { padding: 1.5rem; gap: 1.5rem; }
+  .panel { padding: 1.5rem; }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+  .campo-completo { grid-column: 1 / -1; }
+  .btn { width: auto; min-width: 14rem; }
+  .resumen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+
+/* ---------- Breakpoint 2: 1000px (formulario y pasaporte lado a lado) ---------- */
+@media (min-width: 1000px) {
+  .contenido {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .panel-registro { position: sticky; top: 1rem; }
+  .rejilla { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Breakpoint 3: 1440px (ancho máximo y tarjetas en 3 columnas) ---------- */
+@media (min-width: 1440px) {
+  .encabezado { padding: 2.25rem max(2rem, calc((100% - 1400px) / 2)); }
+  .encabezado h1 { font-size: 2.5rem; }
+  .contenido { max-width: 1400px; margin: 0 auto; padding: 2rem; gap: 2rem; }
+  .panel { padding: 2rem; }
+  .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
